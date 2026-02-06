@@ -270,31 +270,157 @@
     font-weight: 600;
   }
 
-  /* 아키텍처 다이어그램 (텍스트) */
+  /* 아키텍처 다이어그램 (HTML/CSS) */
   .arch-diagram {
-    background: #1e293b;
-    color: #e2e8f0;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
     border-radius: 6px;
-    padding: 2.5mm;
-    font-family: 'Consolas', 'D2Coding', monospace;
-    font-size: 7pt;
-    line-height: 1.35;
+    padding: 3mm 3mm 2.5mm 3mm;
     margin: 1.5mm 0 2mm 0;
-    white-space: pre;
     overflow: hidden;
   }
 
-  .arch-diagram .agent-name {
-    color: #60a5fa;
+  .arch-orchestrator {
+    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+    border: 1.5px solid #60a5fa;
+    border-radius: 5px;
+    padding: 2mm 3mm;
+    text-align: center;
+    margin: 0 auto 0 auto;
+    width: 65%;
+    position: relative;
+  }
+
+  .arch-orchestrator .arch-title {
+    color: #ffffff;
+    font-size: 8pt;
     font-weight: 700;
+    letter-spacing: 0.3px;
   }
 
-  .arch-diagram .status {
-    color: #34d399;
+  .arch-orchestrator .arch-sub {
+    color: #93c5fd;
+    font-size: 6.5pt;
+    margin-top: 0.5mm;
   }
 
-  .arch-diagram .arrow {
-    color: #fbbf24;
+  .arch-connector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 6mm;
+    position: relative;
+  }
+
+  .arch-connector::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 3mm;
+    background: #475569;
+  }
+
+  .arch-connector-line {
+    width: 80%;
+    height: 1px;
+    background: #475569;
+    position: absolute;
+    top: 3mm;
+  }
+
+  .arch-connector-dots {
+    display: flex;
+    justify-content: space-around;
+    width: 80%;
+    position: absolute;
+    top: 3mm;
+  }
+
+  .arch-connector-dots span {
+    width: 0;
+    height: 3mm;
+    border-left: 1px solid #475569;
+    position: relative;
+  }
+
+  .arch-connector-dots span::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: -3px;
+    width: 0;
+    height: 0;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-top: 3.5px solid #fbbf24;
+  }
+
+  .arch-agents {
+    display: flex;
+    gap: 1.5mm;
+    margin-top: 0;
+  }
+
+  .arch-agent-card {
+    flex: 1;
+    border-radius: 4px;
+    padding: 1.5mm 1mm;
+    text-align: center;
+    border: 1px solid;
+    position: relative;
+  }
+
+  .arch-agent-card.active {
+    background: rgba(5, 150, 105, 0.1);
+    border-color: #059669;
+  }
+
+  .arch-agent-card.building {
+    background: rgba(37, 99, 235, 0.1);
+    border-color: #3b82f6;
+  }
+
+  .arch-agent-card.proto {
+    background: rgba(107, 114, 128, 0.1);
+    border-color: #6b7280;
+  }
+
+  .arch-agent-card .agent-label {
+    font-size: 7pt;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 0.5mm;
+  }
+
+  .arch-agent-card .agent-status {
+    font-size: 5.5pt;
+    font-weight: 600;
+    padding: 0.2mm 1.5mm;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 0.8mm;
+  }
+
+  .agent-status.live {
+    background: #059669;
+    color: #ffffff;
+  }
+
+  .agent-status.dev {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  .agent-status.prototype {
+    background: #6b7280;
+    color: #ffffff;
+  }
+
+  .arch-agent-card .agent-features {
+    font-size: 6pt;
+    color: #94a3b8;
+    line-height: 1.3;
   }
 
   /* 타임라인 */
@@ -478,7 +604,7 @@
   <table class="form-table">
     <tr>
       <th>대표자명</th>
-      <td>OOO</td>
+      <td>박용환</td>
       <th>생년월일</th>
       <td>OOOO. OO. OO</td>
       <th>성별</th>
@@ -494,7 +620,7 @@
       <th>사업개시일<br>(법인설립일)</th>
       <td colspan="2">2026년 3월 (창업 예정)</td>
       <th>사업장 주소</th>
-      <td colspan="2">경기도 OO시 OO구 OO로 OO<br><span class="small">(예비창업자 거주지)</span></td>
+      <td colspan="2">경기도 수원시 권선구 서호동로26번길 19<br><span class="small">(서둔동, 3층 302호)</span></td>
     </tr>
     <tr>
       <th>공장 주소</th>
@@ -506,15 +632,15 @@
     <tr>
       <th rowspan="2">신청자</th>
       <th>성명/직위</th>
-      <td>OOO / 대표</td>
+      <td>박용환 / 대표</td>
       <th>E-mail</th>
-      <td colspan="2">OOO@OOO.com</td>
+      <td colspan="2">bluejournal@kakao.com</td>
     </tr>
     <tr>
       <th>사무실 전화</th>
       <td>-</td>
       <th>휴대전화</th>
-      <td colspan="2">010-OOOO-OOOO</td>
+      <td colspan="2">010-7939-3123</td>
     </tr>
   </table>
 
@@ -656,8 +782,9 @@
 
   <div class="content-block">
     <h3>2. 직접 경험: 경인블루저널 창간과 Pain Point 체감</h3>
-    <p>본 창업자는 2026년 1월 <strong>경인블루저널(bluejournal.co.kr)</strong>을 1인 인터넷신문으로 창간하여,
-    위 문제를 직접 겪었습니다. 경기도 31개 시군의 보도자료를 혼자 처리하는 것은 물리적으로 불가능했고,
+    <p>본 창업자는 2026년 1월 12일 경기도지사에 인터넷신문 등록(경기, 아54671)을 완료하고
+    <strong>경인블루저널(bluejournal.co.kr)</strong>을 창간하여, 위 문제를 직접 겪었습니다.
+    경기도 31개 시군의 보도자료를 혼자 처리하는 것은 물리적으로 불가능했고,
     이를 해결하기 위해 <strong>AI 에이전트 자동화 시스템</strong>을 직접 구축하기 시작했습니다.</p>
 
     <div class="highlight-box green">
@@ -697,19 +824,46 @@
     <p>5개의 AI 에이전트가 오케스트레이터(편집국장)의 조율 아래 뉴스 생산 전 과정을 자동화합니다.</p>
   </div>
 
-  <div class="arch-diagram"><span class="agent-name">                    ┌──────────────────────────────────────┐</span>
-<span class="agent-name">                    │    오케스트레이터 (편집국장 에이전트)     │</span>
-<span class="agent-name">                    │  </span><span class="status">● 작업 분배, 품질 관리, Human-in-the-Loop</span><span class="agent-name">  │</span>
-<span class="agent-name">                    └────────┬─────────────────────┬───────┘</span>
-           <span class="arrow">┌──────────┼───────────┐          │</span>
-           <span class="arrow">▼          ▼           ▼          ▼</span>
-  <span class="agent-name">┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐</span>
-  <span class="agent-name">│ 수집Agent │ │ 분석Agent │ │ 작성Agent │ │ 배포Agent │ │수익화Agent│</span>
-  <span class="status">│ ● 운영 중 │</span> <span class="status">│ ● 구현 중 │</span> <span class="status">│ ● 구현 중 │</span> <span class="status">│ ● 운영 중 │</span> <span class="status">│ ● 프로토 │</span>
-  <span class="agent-name">│보도자료   │ │뉴스가치   │ │기사초안   │ │멀티채널   │ │오디오뉴스 │</span>
-  <span class="agent-name">│회의록     │ │이슈탐지   │ │제목/요약  │ │SEO/메타   │ │뉴스레터   │</span>
-  <span class="agent-name">│공공데이터 │ │팩트체크   │ │태그생성   │ │발행자동화 │ │광고매칭   │</span>
-  <span class="agent-name">└──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘</span></div>
+  <div class="arch-diagram">
+    <!-- 오케스트레이터 -->
+    <div class="arch-orchestrator">
+      <div class="arch-title">오케스트레이터 (편집국장 에이전트)</div>
+      <div class="arch-sub">작업 분배 &bull; 품질 관리 &bull; Human-in-the-Loop</div>
+    </div>
+    <!-- 연결선 -->
+    <div class="arch-connector">
+      <div class="arch-connector-line"></div>
+      <div class="arch-connector-dots"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <!-- 5개 에이전트 -->
+    <div class="arch-agents">
+      <div class="arch-agent-card active">
+        <div class="agent-label">수집 Agent</div>
+        <div class="agent-status live">운영 중</div>
+        <div class="agent-features">보도자료<br>회의록<br>공공데이터</div>
+      </div>
+      <div class="arch-agent-card building">
+        <div class="agent-label">분석 Agent</div>
+        <div class="agent-status dev">구현 중</div>
+        <div class="agent-features">뉴스가치<br>이슈탐지<br>팩트체크</div>
+      </div>
+      <div class="arch-agent-card building">
+        <div class="agent-label">작성 Agent</div>
+        <div class="agent-status dev">구현 중</div>
+        <div class="agent-features">기사초안<br>제목/요약<br>태그생성</div>
+      </div>
+      <div class="arch-agent-card active">
+        <div class="agent-label">배포 Agent</div>
+        <div class="agent-status live">운영 중</div>
+        <div class="agent-features">멀티채널<br>SEO/메타<br>발행자동화</div>
+      </div>
+      <div class="arch-agent-card proto">
+        <div class="agent-label">수익화 Agent</div>
+        <div class="agent-status prototype">프로토타입</div>
+        <div class="agent-features">오디오뉴스<br>뉴스레터<br>광고매칭</div>
+      </div>
+    </div>
+  </div>
 
   <table class="data-table">
     <thead>
@@ -1174,7 +1328,15 @@
   <div class="content-block">
     <h3>4. PoC 실적: 경인블루저널 운영 성과</h3>
     <p>뉴스룸AI의 가장 강력한 증거는 <strong>"이미 작동하고 있다"</strong>는 사실입니다.
-    2026년 1월 경인블루저널 창간 이후 확보한 실적입니다.</p>
+    2026년 1월 12일 경기도지사로부터 인터넷신문사업 등록을 완료하고, 창간 즉시 AI 자동화 시스템을 가동했습니다.</p>
+  </div>
+
+  <div class="highlight-box" style="margin-bottom:2mm; padding:2mm 3mm;">
+    <strong>인터넷신문사업 등록증</strong> (경기도지사 발급, 2026.01.12)<br>
+    등록번호: <strong>경기, 아54671</strong> &nbsp;|&nbsp; 제호: <strong>경인블루저널</strong> &nbsp;|&nbsp;
+    발행인·편집인: <strong>박용환</strong> &nbsp;|&nbsp; 보급지역: <strong>전국</strong> &nbsp;|&nbsp;
+    URL: <strong>bluejournal.co.kr</strong><br>
+    <span class="small">발행목적: 권력에 대한 성역 없는 감시와 행동하는 양심으로, 정의롭고 투명한 지역 사회를 구현한다.</span>
   </div>
 
   <table class="data-table">
@@ -1186,6 +1348,11 @@
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <td class="bold left">인터넷신문 등록</td>
+        <td><strong>경기, 아54671</strong></td>
+        <td class="left">경기도지사 발급, 법적 언론사 지위 확보 (2026.01.12)</td>
+      </tr>
       <tr>
         <td class="bold left">자동 수집 대상 지자체</td>
         <td><strong>9개 시군 + 경기도</strong></td>
@@ -1204,30 +1371,24 @@
       <tr>
         <td class="bold left">기사 처리 시간</td>
         <td><strong>~3분/건</strong></td>
-        <td class="left">수집→파싱→(검토)→발행 자동화</td>
+        <td class="left">수집→파싱→(검토)→발행 전 과정 자동화</td>
       </tr>
       <tr>
         <td class="bold left">운영 인력</td>
         <td><strong>1인</strong></td>
-        <td class="left">AI 에이전트가 뉴스룸 기능 대체</td>
+        <td class="left">AI 에이전트가 뉴스룸 기능 대체 (발행인=편집인=개발자)</td>
       </tr>
       <tr>
-        <td class="bold left">Next.js 뉴스 플랫폼</td>
-        <td><strong>운영 중</strong></td>
-        <td class="left">관리자 대시보드, 기사 관리, 카테고리·지역 필터링</td>
-      </tr>
-      <tr>
-        <td class="bold left">PocketBase DB</td>
-        <td><strong>운영 중</strong></td>
-        <td class="left">Vultr VPS(서울) 셀프호스팅, 실시간 데이터 관리</td>
+        <td class="bold left">인프라</td>
+        <td><strong>풀스택 운영</strong></td>
+        <td class="left">Next.js 플랫폼 + PocketBase DB(서울 VPS) + 관리자 대시보드</td>
       </tr>
     </tbody>
   </table>
 
-  <div class="highlight-box green" style="margin-top:3mm;">
-    <strong>PoC 핵심 메시지:</strong> 1인 창업자가 AI 에이전트만으로
-    <strong>경기도 31개 시군을 커버하는 뉴스룸을 운영</strong>하고 있습니다.
-    이것이 뉴스룸AI의 사업 가능성을 증명하는 가장 강력한 실적입니다.
+  <div class="highlight-box green" style="margin-top:2mm;">
+    <strong>PoC 핵심:</strong> <strong>경기도지사가 등록한 공식 인터넷신문</strong>을 1인 창업자가 AI 에이전트만으로
+    운영하며 <strong>경기도 31개 시군을 커버</strong>하고 있습니다. 이것이 뉴스룸AI의 사업 가능성을 증명하는 가장 강력한 실적입니다.
   </div>
 
   <div class="content-block" style="margin-top:4mm;">
@@ -1316,7 +1477,7 @@
   <div class="content-block">
     <h3>1. 창업자 역량: AI-Native 1인 창업자</h3>
     <p>"AI 도구를 사용하는 사람"이 아니라 <strong>"AI와 함께 일하는 것이 자연스러운 세대"</strong>의 창업자.
-    Claude Code, MCP 프로토콜, 멀티에이전트 시스템을 일상적으로 활용하여 개발합니다.</p>
+    경인블루저널 발행인·편집인(경기, 아54671). Claude Code, MCP, 멀티에이전트를 일상적으로 활용합니다.</p>
   </div>
 
   <div class="highlight-box" style="margin-bottom:2mm; padding:2mm 3mm;">
@@ -1437,10 +1598,10 @@
       <tbody>
         <tr>
           <td style="text-align:center;">대표</td>
-          <td style="text-align:center;">OOO</td>
+          <td style="text-align:center;">박용환</td>
           <td style="text-align:center;">OOOO.OO.OO-남</td>
           <td>AI 개발, 시스템 설계,<br>미디어 운영 총괄</td>
-          <td>경인블루저널 창간·운영<br>AI 에이전트 시스템 개발<br>풀스택 웹/서버 개발</td>
+          <td>경인블루저널 발행인·편집인<br>인터넷신문 등록(경기,아54671)<br>AI 에이전트 시스템 개발</td>
         </tr>
         <tr><td style="text-align:center;">-</td><td></td><td></td><td></td><td></td></tr>
         <tr><td style="text-align:center;">-</td><td></td><td></td><td></td><td></td></tr>
@@ -1538,19 +1699,17 @@
     <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
   </table>
 
-  <div style="margin-top:8mm; padding:4mm; border:1px solid #ddd; border-radius:4px; background:#f9fafb;">
+  <div style="margin-top:6mm; padding:3mm 4mm; border:1px solid #ddd; border-radius:4px; background:#f9fafb;">
     <p style="font-size:9pt; font-weight:600; margin-bottom:2mm;">참고: 예비창업자 현황</p>
-    <p style="font-size:8.5pt; line-height:1.7; color:#555;">
-      본 신청자는 예비창업자로서, 아직 사업자등록을 하지 않은 상태입니다.<br>
-      그러나 실질적인 사업 활동(경인블루저널 운영, AI 자동화 시스템 구축, 서버 인프라 운영)은
-      이미 진행 중이며, 2026년 Q1 내 법인 설립을 목표로 하고 있습니다.<br><br>
+    <p style="font-size:8pt; line-height:1.65; color:#555;">
+      본 신청자는 예비창업자(사업자등록 미완)이나, <strong>인터넷신문사업 등록(경기, 아54671, 2026.01.12)</strong>을
+      완료한 상태이며, 실질적 사업 활동이 이미 진행 중입니다. 2026년 Q1 내 법인 설립 예정.<br><br>
       <strong>현재 보유 자원:</strong><br>
-      - Vultr VPS 서버 (서울 리전, 월 $5, 크레딧 $45.80 보유)<br>
-      - PocketBase 데이터베이스 (셀프호스팅, 운영 중)<br>
-      - 경인블루저널 뉴스 사이트 (bluejournal.co.kr, 운영 중)<br>
-      - Next.js 뉴스 플랫폼 (관리자 대시보드 포함, 운영 중)<br>
+      - <strong>인터넷신문 등록증</strong> (경기도지사 발급, 전국 보급, bluejournal.co.kr)<br>
+      - Vultr VPS 서버 (서울 리전, 월 $5) + PocketBase DB (셀프호스팅, 운영 중)<br>
+      - 경인블루저널 뉴스 사이트 + Next.js 뉴스 플랫폼 (관리자 대시보드 포함, 운영 중)<br>
       - 보도자료 자동화 시스템 (9개 시군 수집 + 2채널 발행, 운영 중)<br>
-      - AI 도구 구독 (Claude Pro, GitHub Copilot 등)
+      - AI 도구 구독 (Claude Pro, GitHub Copilot, ElevenLabs 등)
     </p>
   </div>
 
