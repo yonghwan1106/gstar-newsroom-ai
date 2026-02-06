@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 G스타 오디션 - 뉴스룸AI 사업계획서</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+    font-size: 9pt;
+    line-height: 1.55;
+    color: #222;
+    background: white;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm 20mm 14mm 20mm;
+    page-break-after: always;
+    page-break-inside: avoid;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* ===== 참가신청서 스타일 ===== */
+  .form-title {
+    text-align: center;
+    margin-bottom: 4mm;
+  }
+
+  .form-title .badge {
+    display: inline-block;
+    font-size: 8pt;
+    color: #555;
+    margin-bottom: 1mm;
+  }
+
+  .form-title h1 {
+    font-size: 16pt;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 1mm;
+  }
+
+  .form-title h2 {
+    font-size: 12pt;
+    font-weight: 700;
+  }
+
+  table.form-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2.5mm;
+    font-size: 8.5pt;
+  }
+
+  table.form-table th,
+  table.form-table td {
+    border: 1px solid #333;
+    padding: 1.8mm 2.5mm;
+    vertical-align: middle;
+  }
+
+  table.form-table th {
+    background: #f0f0f0;
+    font-weight: 600;
+    text-align: center;
+    width: 18%;
+  }
+
+  table.form-table td {
+    text-align: left;
+  }
+
+  .check-item {
+    font-size: 8.5pt;
+    line-height: 1.5;
+  }
+
+  .check-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2mm 0;
+    font-size: 7.5pt;
+  }
+
+  .check-table td {
+    border: 1px solid #333;
+    padding: 1.5mm 2.5mm;
+  }
+
+  .oath-text {
+    font-size: 8pt;
+    text-align: center;
+    margin: 3mm 0;
+    line-height: 1.7;
+  }
+
+  .sign-area {
+    text-align: center;
+    margin: 4mm 0;
+    font-size: 9pt;
+  }
+
+  .recipient {
+    text-align: center;
+    font-size: 11pt;
+    font-weight: 700;
+    margin-top: 4mm;
+  }
+
+  /* ===== 사업계획서 스타일 ===== */
+  .plan-header {
+    text-align: center;
+    margin-bottom: 2mm;
+    padding-bottom: 2mm;
+    border-bottom: 2px solid #333;
+  }
+
+  .plan-header .note {
+    font-size: 7pt;
+    color: #666;
+    margin-bottom: 1mm;
+  }
+
+  .plan-header h1 {
+    font-size: 14pt;
+    font-weight: 800;
+    margin-bottom: 1mm;
+  }
+
+  .plan-header h2 {
+    font-size: 11pt;
+    font-weight: 600;
+  }
+
+  .eval-note {
+    font-size: 7pt;
+    color: #555;
+    text-align: right;
+    margin-bottom: 2mm;
+  }
+
+  /* 섹션 헤더 (양식의 둥근 라벨) */
+  .section-label {
+    display: inline-block;
+    background: #444;
+    color: white;
+    font-size: 11pt;
+    font-weight: 700;
+    padding: 1.5mm 5mm;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 2mm;
+    margin-top: 3mm;
+  }
+
+  .section-desc {
+    font-size: 8pt;
+    color: #666;
+    margin-left: 3mm;
+    display: inline;
+    vertical-align: middle;
+  }
+
+  /* 내용 블록 */
+  .content-block {
+    margin-bottom: 2mm;
+    padding-left: 1mm;
+  }
+
+  .content-block h3 {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 1.5mm;
+    padding-left: 2mm;
+    border-left: 3px solid #2563eb;
+  }
+
+  .content-block h4 {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #333;
+    margin: 1.5mm 0 1mm 0;
+  }
+
+  .content-block p,
+  .content-block li {
+    font-size: 8.5pt;
+    line-height: 1.55;
+    color: #333;
+  }
+
+  .content-block ul {
+    margin-left: 4mm;
+    margin-bottom: 1.5mm;
+  }
+
+  .content-block li {
+    margin-bottom: 0.5mm;
+  }
+
+  /* 강조 박스 */
+  .highlight-box {
+    background: #f0f4ff;
+    border: 1px solid #c7d4f0;
+    border-radius: 4px;
+    padding: 2mm 3mm;
+    margin: 1.5mm 0;
+    font-size: 8pt;
+  }
+
+  .highlight-box.green {
+    background: #f0faf4;
+    border-color: #b8e5c8;
+  }
+
+  .highlight-box.orange {
+    background: #fff8f0;
+    border-color: #f0d8b8;
+  }
+
+  /* 데이터 테이블 */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5mm 0 2mm 0;
+    font-size: 7.5pt;
+  }
+
+  .data-table th {
+    background: #374151;
+    color: white;
+    padding: 1.5mm 2mm;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .data-table td {
+    border: 1px solid #d1d5db;
+    padding: 1.2mm 2mm;
+    text-align: center;
+  }
+
+  .data-table tr:nth-child(even) td {
+    background: #f9fafb;
+  }
+
+  .data-table .left {
+    text-align: left;
+  }
+
+  .data-table .bold {
+    font-weight: 600;
+  }
+
+  /* 아키텍처 다이어그램 (텍스트) */
+  .arch-diagram {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-radius: 6px;
+    padding: 2.5mm;
+    font-family: 'Consolas', 'D2Coding', monospace;
+    font-size: 7pt;
+    line-height: 1.35;
+    margin: 1.5mm 0 2mm 0;
+    white-space: pre;
+    overflow: hidden;
+  }
+
+  .arch-diagram .agent-name {
+    color: #60a5fa;
+    font-weight: 700;
+  }
+
+  .arch-diagram .status {
+    color: #34d399;
+  }
+
+  .arch-diagram .arrow {
+    color: #fbbf24;
+  }
+
+  /* 타임라인 */
+  .timeline {
+    display: flex;
+    gap: 1.5mm;
+    margin: 1.5mm 0 2mm 0;
+  }
+
+  .timeline-item {
+    flex: 1;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 1.5mm;
+    font-size: 7pt;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .timeline-item .period {
+    background: #2563eb;
+    color: white;
+    padding: 0.3mm 1.5mm;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 6.5pt;
+    display: inline-block;
+    margin-bottom: 0.5mm;
+  }
+
+  .timeline-item .period.current {
+    background: #dc2626;
+  }
+
+  .timeline-item .period.future {
+    background: #6b7280;
+  }
+
+  /* 통계 카드 */
+  .stat-row {
+    display: flex;
+    gap: 2mm;
+    margin: 1.5mm 0 2mm 0;
+  }
+
+  .stat-card {
+    flex: 1;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 1.5mm 2mm;
+    text-align: center;
+    background: #fafafa;
+  }
+
+  .stat-card .value {
+    font-size: 12pt;
+    font-weight: 800;
+    color: #2563eb;
+  }
+
+  .stat-card .label {
+    font-size: 6.5pt;
+    color: #666;
+    margin-top: 0.3mm;
+    line-height: 1.3;
+  }
+
+  /* 비즈니스 모델 */
+  .bm-flow {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    margin: 2mm 0;
+    font-size: 8pt;
+  }
+
+  .bm-box {
+    border: 1.5px solid #2563eb;
+    border-radius: 4px;
+    padding: 2mm 3mm;
+    text-align: center;
+    background: #eff6ff;
+    flex: 1;
+  }
+
+  .bm-arrow {
+    font-size: 14pt;
+    color: #2563eb;
+    flex-shrink: 0;
+  }
+
+  /* 페이지 번호 */
+  .page-number {
+    position: absolute;
+    bottom: 12mm;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 8pt;
+    color: #999;
+  }
+
+  /* 기타현황 테이블 */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    margin-bottom: 2.5mm;
+  }
+
+  .info-table th {
+    background: #e5e7eb;
+    border: 1px solid #333;
+    padding: 1.5mm 2.5mm;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .info-table td {
+    border: 1px solid #333;
+    padding: 1.5mm 2.5mm;
+    text-align: center;
+  }
+
+  .info-table .section-header {
+    background: #444;
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    padding: 1.5mm;
+    font-size: 9pt;
+  }
+
+  strong.blue { color: #2563eb; }
+  strong.red { color: #dc2626; }
+  strong.green { color: #059669; }
+
+  .small { font-size: 8pt; color: #666; }
+  .footnote { font-size: 7.5pt; color: #888; margin-top: 1mm; }
+
+  .two-col {
+    display: flex;
+    gap: 4mm;
+  }
+  .two-col > div {
+    flex: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ -->
+<!-- 페이지 1: 참가신청서                                              -->
+<!-- ================================================================ -->
+<div class="page">
+  <div class="form-title">
+    <div class="badge">【양식 1】</div>
+    <h1>2026 경기 창업 공모(G스타 오디션)</h1>
+    <h2>"예비 · 초기리그" 참가신청서</h2>
+  </div>
+
+  <table class="form-table">
+    <tr>
+      <th>아이템명</th>
+      <td colspan="5" style="font-weight:700; font-size:11pt;">뉴스룸AI (NewsroomAI) — AI 에이전트 기반 지역언론 자동화 SaaS 플랫폼</td>
+    </tr>
+    <tr>
+      <th rowspan="2">분야</th>
+      <td colspan="5" style="font-size:8.5pt;">
+        ☐ 기계·소재 &nbsp; ☐ 전기·전자 &nbsp; ☐ 정보·통신 &nbsp; ☐ 화공·섬유 &nbsp; ☐ 바이오·의료·생명<br>
+        ☐ 에너지·자원 &nbsp; ☐ 공예·디자인 &nbsp; <strong>☑ 신산업 ( 인공지능 / 서비스플랫폼 )</strong>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="5" style="font-size:7.5pt; color:#666;">
+        * 신산업 분야: 인공지능 / 서비스플랫폼 (중소기업창업지원법 제25조)
+      </td>
+    </tr>
+  </table>
+
+  <table class="form-table">
+    <tr>
+      <th>대표자명</th>
+      <td>OOO</td>
+      <th>생년월일</th>
+      <td>OOOO. OO. OO</td>
+      <th>성별</th>
+      <td>남</td>
+    </tr>
+    <tr>
+      <th>기업(팀)명</th>
+      <td colspan="2">뉴스룸AI</td>
+      <th>사업자등록번호<br>(법인등록번호)</th>
+      <td colspan="2">해당 없음 (예비창업)</td>
+    </tr>
+    <tr>
+      <th>사업개시일<br>(법인설립일)</th>
+      <td colspan="2">2026년 3월 (창업 예정)</td>
+      <th>사업장 주소</th>
+      <td colspan="2">경기도 OO시 OO구 OO로 OO<br><span class="small">(예비창업자 거주지)</span></td>
+    </tr>
+    <tr>
+      <th>공장 주소</th>
+      <td colspan="5">해당 없음</td>
+    </tr>
+  </table>
+
+  <table class="form-table">
+    <tr>
+      <th rowspan="2">신청자</th>
+      <th>성명/직위</th>
+      <td>OOO / 대표</td>
+      <th>E-mail</th>
+      <td colspan="2">OOO@OOO.com</td>
+    </tr>
+    <tr>
+      <th>사무실 전화</th>
+      <td>-</td>
+      <th>휴대전화</th>
+      <td colspan="2">010-OOOO-OOOO</td>
+    </tr>
+  </table>
+
+  <div style="margin-top:3mm; font-size:9pt; font-weight:600;">
+    확인사항 (아래사항 및 모집공고문 '참가제외' 해당시 신청 불가)
+  </div>
+
+  <table class="check-table">
+    <tr>
+      <td style="width:85%;">① 타 창업공모·경진대회 누적 상금 1억원 초과 (사업화지원금 제외)</td>
+      <td style="text-align:center;">여 ☐</td>
+      <td style="text-align:center;"><strong>부 ☑</strong></td>
+    </tr>
+    <tr>
+      <td>② 과거 본 사업(변화와 기회의 경기창업공모/새로운 경기 창업공모 등) 입상여부</td>
+      <td style="text-align:center;">여 ☐</td>
+      <td style="text-align:center;"><strong>부 ☑</strong></td>
+    </tr>
+    <tr>
+      <td>③ (예비·초기리그 신청자 대상) 누적 투자유치 금액 10억원 초과</td>
+      <td style="text-align:center;">여 ☐</td>
+      <td style="text-align:center;"><strong>부 ☑</strong></td>
+    </tr>
+    <tr>
+      <td>④ 창업아이템이 중소기업창업지원법 시행령 제4조 창업에서 제외되는 업종, 게임업종, 반사회적 성격일 경우</td>
+      <td style="text-align:center;">여 ☐</td>
+      <td style="text-align:center;"><strong>부 ☑</strong></td>
+    </tr>
+  </table>
+
+  <div class="oath-text">
+    제출 서류 모든 내용은 증빙이 가능한 사실로 허위 또는 부정행위가 있는 경우에는<br>
+    각종 불이익 조치를 감수할 것을 서약하며, 상기와 같이 참가신청서를 제출합니다.
+  </div>
+
+  <div class="sign-area">
+    2026년 &nbsp;&nbsp;&nbsp;&nbsp; 월 &nbsp;&nbsp;&nbsp;&nbsp; 일<br><br>
+    참가자 대표 : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (서명 또는 인)
+  </div>
+
+  <div class="recipient">(재)경기도경제과학진흥원장 귀하</div>
+  <div class="page-number">- 1 -</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- 페이지 2: 사업계획서 - 아이템명 + 착안배경                          -->
+<!-- ================================================================ -->
+<div class="page">
+  <div class="plan-header">
+    <div class="note">※ 양식의 항목은 수정불가, 내용이 많을 경우 추가(신청서 제외 10장이내), 해당 없는 항목은 공란 유지</div>
+    <h1>2026 경기 창업 공모 「G스타 오디션」</h1>
+    <h2>"예비 · 초기리그" 사업계획서</h2>
+  </div>
+  <div class="eval-note">*평가항목 : 기획성, 사업성, 성장성, 조직역량 등</div>
+
+  <!-- 아이템명 -->
+  <div>
+    <span class="section-label">아이템명</span>
+    <span class="section-desc">※ 아이디어·기술·제품 등을 한 줄 이내로 함축적으로 표현</span>
+  </div>
+
+  <div class="content-block" style="margin-top:2mm;">
+    <div class="highlight-box" style="text-align:center; font-size:12pt; font-weight:700; padding:4mm;">
+      뉴스룸AI (NewsroomAI) — 멀티 에이전트 AI로 1인 미디어를 풀뉴스룸으로 전환하는 SaaS 플랫폼
+    </div>
+    <p class="small" style="text-align:center; margin-top:1mm;">
+      "AI가 취재하고, 기자가 판단한다" — Agentic Journalism의 한국 최초 제품화
+    </p>
+  </div>
+
+  <!-- 착안 배경 -->
+  <div style="margin-top:5mm;">
+    <span class="section-label">착안 배경</span>
+    <span class="section-desc">※ 개발 동기, 목적, 필요성 등</span>
+  </div>
+
+  <div class="content-block">
+    <h3>1. 문제 정의: 지역 인터넷신문의 4대 Pain Point</h3>
+    <p>한국에는 12,000개 이상의 인터넷신문이 등록되어 있으나, 실제 운영되는 곳은 약 5,000개에 불과합니다.
+    이들 대부분이 아래 4가지 구조적 문제로 지속가능성에 위기를 겪고 있습니다.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="value">66.9%</div>
+      <div class="label">연매출 1억 미만<br>(한국언론진흥재단, 2024)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">1.5%</div>
+      <div class="label">AI 활용 경험<br>(인터넷신문 중 65개사)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">73%</div>
+      <div class="label">5인 이하 운영<br>(소규모 편집국)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">42%</div>
+      <div class="label">보도자료 의존 비율<br>(자체 취재 부족)</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:5%;">No.</th>
+        <th style="width:18%;">Pain Point</th>
+        <th>현황</th>
+        <th style="width:28%;">영향</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">1</td>
+        <td class="left bold">인력 부족</td>
+        <td class="left">73%가 5인 이하, 1인 운영도 다수</td>
+        <td class="left">취재·편집·발행·광고 모두 대표 1인이 수행</td>
+      </tr>
+      <tr>
+        <td class="bold">2</td>
+        <td class="left bold">취재 역량 한계</td>
+        <td class="left">보도자료 전재 42%, 지역 이슈 발굴 미흡</td>
+        <td class="left">독자 이탈, 광고주 신뢰 하락</td>
+      </tr>
+      <tr>
+        <td class="bold">3</td>
+        <td class="left bold">수익 모델 부재</td>
+        <td class="left">66.9%가 연매출 1억 미만</td>
+        <td class="left">인건비 확보 불가 → 콘텐츠 품질 저하 악순환</td>
+      </tr>
+      <tr>
+        <td class="bold">4</td>
+        <td class="left bold">디지털 전환 지체</td>
+        <td class="left">AI 활용 1.5%, SEO·뉴스레터 미도입</td>
+        <td class="left">MZ세대 독자층 유입 실패</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="content-block">
+    <h3>2. 직접 경험: 경인블루저널 창간과 Pain Point 체감</h3>
+    <p>본 창업자는 2026년 1월 <strong>경인블루저널(bluejournal.co.kr)</strong>을 1인 인터넷신문으로 창간하여,
+    위 문제를 직접 겪었습니다. 경기도 31개 시군의 보도자료를 혼자 처리하는 것은 물리적으로 불가능했고,
+    이를 해결하기 위해 <strong>AI 에이전트 자동화 시스템</strong>을 직접 구축하기 시작했습니다.</p>
+
+    <div class="highlight-box green">
+      <strong>핵심 인사이트:</strong> 문제를 겪는 당사자(1인 미디어 운영자)가 곧 솔루션의 개발자 —
+      이것이 뉴스룸AI의 가장 강력한 차별점입니다. "내가 쓰고 싶은 도구"를 만들고 있습니다.
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>3. 글로벌 트렌드: Agentic Journalism의 부상</h3>
+    <p>2025~2026년, 세계 언론계는 "AI를 도구로 쓰는 단계"에서 <strong>"AI 에이전트가 뉴스룸의 일원으로 작동하는 단계"</strong>로 진입하고 있습니다.</p>
+    <ul>
+      <li><strong>Nieman Lab (2026)</strong> — Daniel Trielli "Agentic Journalism": AI가 소비할 수 있는 구조화 콘텐츠 설계가 핵심</li>
+      <li><strong>Al Jazeera "The Core"</strong> — Google Cloud 기반 6-pillar AI 뉴스룸 모델 구축</li>
+      <li><strong>OpenAI + Axios Local</strong> — 4개 지역 뉴스룸에 AI 인프라 직접 투자</li>
+      <li><strong>Microsoft + Lenfest</strong> — $10M 로컬뉴스 AI 펠로우 프로그램 운영</li>
+    </ul>
+    <p style="margin-top:2mm;">뉴스룸AI는 이러한 글로벌 트렌드를 <strong>한국 지역언론에 최초로 적용</strong>하는 제품입니다.</p>
+  </div>
+
+  <div class="page-number">- 2 -</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- 페이지 3: 사업 계획 (1/2) - 비즈니스 모델, 기술 아키텍처            -->
+<!-- ================================================================ -->
+<div class="page">
+
+  <div>
+    <span class="section-label">사업 계획</span>
+    <span class="section-desc">※ 비즈니스 모델, 추진일정, 자금조달계획 등 구체적 방안</span>
+  </div>
+
+  <div class="content-block" style="margin-bottom:0;">
+    <h3 style="margin-bottom:1mm;">1. 제품 개요: 5-에이전트 멀티에이전트 뉴스룸 시스템</h3>
+    <p>5개의 AI 에이전트가 오케스트레이터(편집국장)의 조율 아래 뉴스 생산 전 과정을 자동화합니다.</p>
+  </div>
+
+  <div class="arch-diagram"><span class="agent-name">                    ┌──────────────────────────────────────┐</span>
+<span class="agent-name">                    │    오케스트레이터 (편집국장 에이전트)     │</span>
+<span class="agent-name">                    │  </span><span class="status">● 작업 분배, 품질 관리, Human-in-the-Loop</span><span class="agent-name">  │</span>
+<span class="agent-name">                    └────────┬─────────────────────┬───────┘</span>
+           <span class="arrow">┌──────────┼───────────┐          │</span>
+           <span class="arrow">▼          ▼           ▼          ▼</span>
+  <span class="agent-name">┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐</span>
+  <span class="agent-name">│ 수집Agent │ │ 분석Agent │ │ 작성Agent │ │ 배포Agent │ │수익화Agent│</span>
+  <span class="status">│ ● 운영 중 │</span> <span class="status">│ ● 구현 중 │</span> <span class="status">│ ● 구현 중 │</span> <span class="status">│ ● 운영 중 │</span> <span class="status">│ ● 프로토 │</span>
+  <span class="agent-name">│보도자료   │ │뉴스가치   │ │기사초안   │ │멀티채널   │ │오디오뉴스 │</span>
+  <span class="agent-name">│회의록     │ │이슈탐지   │ │제목/요약  │ │SEO/메타   │ │뉴스레터   │</span>
+  <span class="agent-name">│공공데이터 │ │팩트체크   │ │태그생성   │ │발행자동화 │ │광고매칭   │</span>
+  <span class="agent-name">└──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘</span></div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>에이전트</th>
+        <th>핵심 기능</th>
+        <th>기술 스택</th>
+        <th>현재 상태</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">수집 Agent</td>
+        <td class="left">보도자료 자동 수집(9개 시군), 메일 파싱, 웹 크롤링</td>
+        <td class="left">Playwright, Python, HWP Parser</td>
+        <td><strong class="green">운영 중</strong></td>
+      </tr>
+      <tr>
+        <td class="bold">분석 Agent</td>
+        <td class="left">뉴스가치 평가, 중복 탐지, 키워드 추출</td>
+        <td class="left">Claude API, RAG</td>
+        <td><strong class="blue">구현 중</strong></td>
+      </tr>
+      <tr>
+        <td class="bold">작성 Agent</td>
+        <td class="left">보도자료→기사 초안, 제목·요약·태그 생성</td>
+        <td class="left">Claude API, Prompt Eng.</td>
+        <td><strong class="blue">구현 중</strong></td>
+      </tr>
+      <tr>
+        <td class="bold">배포 Agent</td>
+        <td class="left">블루저널+티스토리 동시 발행, SEO</td>
+        <td class="left">Playwright, CMS API</td>
+        <td><strong class="green">운영 중</strong></td>
+      </tr>
+      <tr>
+        <td class="bold">수익화 Agent</td>
+        <td class="left">오디오 뉴스(GenFM), 뉴스레터</td>
+        <td class="left">ElevenLabs, Next.js</td>
+        <td>프로토타입</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="content-block" style="margin-bottom:0;">
+    <h3 style="margin-bottom:1mm;">2. 비즈니스 모델: 이중 구조 (자체 미디어 + B2B SaaS)</h3>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="highlight-box" style="text-align:center;">
+        <strong>Phase 1: 자체 미디어 (PoC)</strong><br>
+        경인블루저널 운영<br>
+        <span class="small">광고 / 뉴스레터 / 오디오뉴스</span>
+      </div>
+    </div>
+    <div>
+      <div class="highlight-box" style="text-align:center; background:#eff6ff;">
+        <strong>Phase 2: B2B SaaS</strong><br>
+        뉴스룸AI 플랫폼 판매<br>
+        <span class="small">월 29~49만원 구독 모델</span>
+      </div>
+    </div>
+  </div>
+
+  <table class="data-table" style="margin-top:2mm;">
+    <thead>
+      <tr>
+        <th>수익원</th>
+        <th>대상</th>
+        <th>가격</th>
+        <th>6개월 목표</th>
+        <th>12개월 목표</th>
+        <th>24개월 목표</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">SaaS 구독</td>
+        <td>지역 인터넷신문</td>
+        <td>월 29~49만</td>
+        <td>10개사 / 390만</td>
+        <td>30개사 / 1,170만</td>
+        <td>100개사 / 3,900만</td>
+      </tr>
+      <tr>
+        <td class="bold">자체 미디어</td>
+        <td>광고주 / 독자</td>
+        <td>광고·뉴스레터</td>
+        <td>50만</td>
+        <td>150만</td>
+        <td>300만</td>
+      </tr>
+      <tr>
+        <td class="bold" colspan="3" style="background:#f0f4ff;">합계 월매출 (MRR)</td>
+        <td class="bold" style="background:#f0f4ff;">440만</td>
+        <td class="bold" style="background:#f0f4ff;">1,320만</td>
+        <td class="bold" style="background:#f0f4ff;">4,200만</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="content-block" style="margin-bottom:0;">
+    <h3 style="margin-bottom:1mm;">3. 추진 일정 (2026년)</h3>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="period current">1~3월</div><br>
+      <strong>MVP 개발</strong><br>
+      5-에이전트 파이프라인<br>
+      경인블루저널 PoC
+    </div>
+    <div class="timeline-item">
+      <div class="period">4~6월</div><br>
+      <strong>베타 론칭</strong><br>
+      클로즈드 베타 5개사<br>
+      피드백 반영 개선
+    </div>
+    <div class="timeline-item">
+      <div class="period future">7~9월</div><br>
+      <strong>정식 출시</strong><br>
+      SaaS 오픈 론칭<br>
+      마케팅 본격화
+    </div>
+    <div class="timeline-item">
+      <div class="period future">10~12월</div><br>
+      <strong>확장</strong><br>
+      전국 확대<br>
+      시리즈A 준비
+    </div>
+  </div>
+
+  <div class="content-block" style="margin-top:1mm;">
+    <h3 style="margin-bottom:1mm;">4. 자금 조달 계획</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>구분</th><th>금액</th><th>용도</th><th>시기</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="bold">자기자본</td><td>500만원</td><td class="left">서버 인프라, API 비용</td><td>진행 중</td></tr>
+        <tr><td class="bold">G스타 오디션 상금</td><td>300~1,000만원</td><td class="left">MVP 고도화, 베타 운영</td><td>2026 Q2</td></tr>
+        <tr><td class="bold">정부 지원사업</td><td>3,000~5,000만원</td><td class="left">예비창업패키지, 지역언론 AI 지원</td><td>2026 Q2~Q3</td></tr>
+        <tr><td class="bold">시드 투자</td><td>5,000만~1억원</td><td class="left">팀 빌딩, 정식 출시</td><td>2026 Q3~Q4</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-number">- 3 -</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- 페이지 4: 보유 기술                                                -->
+<!-- ================================================================ -->
+<div class="page">
+
+  <div>
+    <span class="section-label">보유 기술</span>
+    <span class="section-desc">※ 경쟁력있는 기술 여부 및 확보 방안, 기술 파급효과 등</span>
+  </div>
+
+  <div class="content-block">
+    <h3>1. 핵심 기술 스택</h3>
+    <p>뉴스룸AI는 최신 AI 에이전트 기술과 검증된 웹 기술을 결합하여, 지역언론 특화 자동화 시스템을 구축합니다.</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>기술 영역</th>
+        <th>구현 기술</th>
+        <th>역할</th>
+        <th>성숙도</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">멀티에이전트 오케스트레이션</td>
+        <td class="left">Claude API + MCP(Model Context Protocol)</td>
+        <td class="left">5개 에이전트 간 작업 분배·조율·품질관리</td>
+        <td>구현 중</td>
+      </tr>
+      <tr>
+        <td class="bold">자동 수집 엔진</td>
+        <td class="left">Playwright + Python + HWP Parser</td>
+        <td class="left">9개 지자체 보도자료 자동 수집·파싱</td>
+        <td><strong class="green">운영 중</strong></td>
+      </tr>
+      <tr>
+        <td class="bold">LLM 기반 기사 생성</td>
+        <td class="left">Claude API + Prompt Engineering</td>
+        <td class="left">보도자료→기사 변환, 제목·요약·태그 생성</td>
+        <td>구현 중</td>
+      </tr>
+      <tr>
+        <td class="bold">자동 발행 시스템</td>
+        <td class="left">Playwright + CMS 연동</td>
+        <td class="left">뉴스 사이트+티스토리 동시 발행, SEO 최적화</td>
+        <td><strong class="green">운영 중</strong></td>
+      </tr>
+      <tr>
+        <td class="bold">오디오 뉴스 생성</td>
+        <td class="left">ElevenLabs GenFM API</td>
+        <td class="left">텍스트 기사→팟캐스트 스타일 오디오 뉴스</td>
+        <td>프로토타입</td>
+      </tr>
+      <tr>
+        <td class="bold">뉴스 플랫폼</td>
+        <td class="left">Next.js + PocketBase + Vercel</td>
+        <td class="left">뉴스 사이트, 관리자 대시보드, API</td>
+        <td><strong class="green">운영 중</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="content-block">
+    <h3>2. 기술 차별점: "이미 작동하는" 시스템</h3>
+    <div class="highlight-box green">
+      <strong>핵심:</strong> 뉴스룸AI는 이론이나 계획이 아닙니다. 2026년 1월부터 경인블루저널에서
+      <strong>실제로 작동 중인 시스템</strong>입니다.
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="value">9개</div>
+      <div class="label">자동 수집 시군<br>(수원·성남·고양·용인·화성<br>부천·안산·인천·경기도)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">2채널</div>
+      <div class="label">동시 발행<br>(블루저널 + 티스토리)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">31개</div>
+      <div class="label">커버리지 대상 시군<br>(경기도 전체)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">~3분</div>
+      <div class="label">기사 1건 처리 시간<br>(수집→발행)</div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>3. 기술 확보 방안 및 파급효과</h3>
+
+    <h4>3-1. 기술 확보 로드맵</h4>
+    <table class="data-table">
+      <thead>
+        <tr><th>단계</th><th>기간</th><th>목표</th><th>핵심 기술 과제</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold">Phase 1</td><td>~2026.Q1</td>
+          <td class="left">MVP (현재)</td>
+          <td class="left">수집·배포 에이전트 안정화, 작성 에이전트 구현</td>
+        </tr>
+        <tr>
+          <td class="bold">Phase 2</td><td>2026.Q2</td>
+          <td class="left">5-에이전트 통합</td>
+          <td class="left">오케스트레이터 구현, Human-in-the-Loop 워크플로우</td>
+        </tr>
+        <tr>
+          <td class="bold">Phase 3</td><td>2026.Q3</td>
+          <td class="left">SaaS 플랫폼화</td>
+          <td class="left">멀티테넌트 아키텍처, 셀프서비스 온보딩</td>
+        </tr>
+        <tr>
+          <td class="bold">Phase 4</td><td>2026.Q4~</td>
+          <td class="left">고도화</td>
+          <td class="left">의회 회의록 분석, 예산서 분석, 탐사보도 지원</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>3-2. 기술 파급효과</h4>
+    <ul>
+      <li><strong>지역언론 생태계:</strong> AI 도입 문턱을 낮춰, 5,000개 인터넷신문의 디지털 전환 가속화</li>
+      <li><strong>민주주의 인프라:</strong> 지자체·의회 모니터링 자동화로 지역 저널리즘의 감시 기능 강화</li>
+      <li><strong>미디어테크 생태계:</strong> 한국형 Agentic Journalism 프레임워크 오픈소스 공개 예정</li>
+      <li><strong>글로벌 확장:</strong> 다국어 에이전트로 동남아·개발도상국 지역미디어 시장 진출 가능</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>4. AI 기본법 대응 및 책임 있는 AI</h3>
+    <p>2026년 1월 22일 시행된 「인공지능 기본법」에 따른 준수 사항:</p>
+    <ul>
+      <li><strong>Human-in-the-Loop:</strong> AI 생성 기사는 반드시 기자가 최종 검토·승인 후 발행</li>
+      <li><strong>AI 표시:</strong> AI가 관여한 기사에 "AI 보조 작성" 명시</li>
+      <li><strong>편향성 관리:</strong> 정치적 편향 탐지 및 균형 보도 알고리즘 적용</li>
+      <li><strong>팩트체크:</strong> 원문 출처 자동 링크, 사실 관계 교차 검증</li>
+    </ul>
+  </div>
+
+  <div class="page-number">- 4 -</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- 페이지 5: 사업성 (1/2) - 시장 분석                                 -->
+<!-- ================================================================ -->
+<div class="page">
+
+  <div>
+    <span class="section-label">사업성</span>
+    <span class="section-desc">※ 차별성, 실현가능성, 국내·외 시장분석(규모, 타겟, 경쟁력 등), 시장 진출가능성, 글로벌 사업화 의지 및 역량 등</span>
+  </div>
+
+  <div class="content-block">
+    <h3>1. 시장 분석</h3>
+
+    <h4>1-1. TAM / SAM / SOM</h4>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card" style="border-color:#2563eb; border-width:2px;">
+      <div class="value" style="font-size:12pt;">294억원</div>
+      <div class="label"><strong>TAM</strong><br>국내 인터넷신문 IT 지출<br>(5,000개 × 연 588만원)</div>
+    </div>
+    <div class="stat-card" style="border-color:#059669; border-width:2px;">
+      <div class="value" style="font-size:12pt; color:#059669;">23.4억원</div>
+      <div class="label"><strong>SAM</strong><br>AI SaaS 수용 가능 언론사<br>(400개 × 연 588만원)</div>
+    </div>
+    <div class="stat-card" style="border-color:#dc2626; border-width:2px;">
+      <div class="value" style="font-size:12pt; color:#dc2626;">4.68억원</div>
+      <div class="label"><strong>SOM (1차 연도)</strong><br>초기 유료 고객<br>(80개 × 연 588만원)</div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h4>1-2. 시장 환경: "완벽한 타이밍"</h4>
+    <table class="data-table">
+      <thead>
+        <tr><th>환경 요인</th><th>현황</th><th>뉴스룸AI에 대한 영향</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold left">AI 기본법 시행</td>
+          <td class="left">2026.1.22 시행, 고위험 AI 규제</td>
+          <td class="left">"법 준수 AI"에 대한 수요 급증 → 뉴스룸AI의 Human-in-the-Loop가 차별점</td>
+        </tr>
+        <tr>
+          <td class="bold left">지역언론 정부지원 급증</td>
+          <td class="left">2026년 지역신문발전기금 118억(+42%)<br>지역방송 지원 202억(+478%)</td>
+          <td class="left">지역언론의 디지털 전환 예산 확보 → SaaS 구매력 증가</td>
+        </tr>
+        <tr>
+          <td class="bold left">AI 에이전트 시장 폭발</td>
+          <td class="left">브라우저 에이전트 시장<br>$4.5B(2025)→$76.8B(2034)</td>
+          <td class="left">인프라·도구 비용 급감 → 1인 개발자도 에이전트 구축 가능</td>
+        </tr>
+        <tr>
+          <td class="bold left">로컬뉴스 글로벌 투자</td>
+          <td class="left">OpenAI·Microsoft 등 빅테크의<br>로컬뉴스 AI 투자 본격화</td>
+          <td class="left">시장 인지도 상승, 한국형 솔루션에 대한 수요 창출</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <h3>2. 경쟁 분석 및 차별점</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>뉴스룸AI</th>
+          <th>범용 AI 도구<br>(ChatGPT, Claude)</th>
+          <th>해외 뉴스AI<br>(Automated Insights 등)</th>
+          <th>기존 CMS<br>(WordPress, 넷프로)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold left">자동 수집</td>
+          <td><strong class="green">O (9개 시군)</strong></td>
+          <td>X</td>
+          <td>일부 (영문)</td>
+          <td>X</td>
+        </tr>
+        <tr>
+          <td class="bold left">기사 자동 생성</td>
+          <td><strong class="green">O (한국어 특화)</strong></td>
+          <td>수동 프롬프팅</td>
+          <td>O (영문)</td>
+          <td>X</td>
+        </tr>
+        <tr>
+          <td class="bold left">자동 발행</td>
+          <td><strong class="green">O (멀티채널)</strong></td>
+          <td>X</td>
+          <td>일부</td>
+          <td>수동</td>
+        </tr>
+        <tr>
+          <td class="bold left">한국 언론 특화</td>
+          <td><strong class="green">O (HWP, 보도자료)</strong></td>
+          <td>X</td>
+          <td>X</td>
+          <td>일부</td>
+        </tr>
+        <tr>
+          <td class="bold left">Human-in-the-Loop</td>
+          <td><strong class="green">O</strong></td>
+          <td>N/A</td>
+          <td>일부</td>
+          <td>N/A</td>
+        </tr>
+        <tr>
+          <td class="bold left">월 비용</td>
+          <td><strong class="blue">29~49만원</strong></td>
+          <td>$20~200</td>
+          <td>$1,000+</td>
+          <td>무료~10만원</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box">
+      <strong>핵심 차별점:</strong> 뉴스룸AI는 "AI 도구"가 아닌 <strong>"AI 동료"</strong>입니다.
+      범용 AI는 기자가 도구를 사용하지만, 뉴스룸AI는 에이전트가 알아서 일하고 기자는 판단만 합니다.
+      한국 지역언론에 특화된 <strong>HWP 파싱, 보도자료 패턴 인식, 넷프로 CMS 연동</strong>은 경쟁사가 단기간에 복제할 수 없습니다.
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>3. 시장 진출 전략</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>단계</th><th>기간</th><th>타겟</th><th>전략</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold">Entry</td><td>2026.Q1~Q2</td>
+          <td class="left">경기도 지역 인터넷신문</td>
+          <td class="left">자체 PoC(경인블루저널) 실적으로 신뢰 구축, 지역 언론인 네트워크 활용</td>
+        </tr>
+        <tr>
+          <td class="bold">Growth</td><td>2026.Q3~Q4</td>
+          <td class="left">전국 지역 인터넷신문</td>
+          <td class="left">인터넷신문위원회·한국지역신문협회 파트너십, 온라인 마케팅</td>
+        </tr>
+        <tr>
+          <td class="bold">Scale</td><td>2027~</td>
+          <td class="left">글로벌 (동남아, 개발도상국)</td>
+          <td class="left">다국어 에이전트, 글로벌 뉴스 API 연동</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-number">- 5 -</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- 페이지 6: 사업성 (2/2) - PoC 실적 + 글로벌 사업화                   -->
+<!-- ================================================================ -->
+<div class="page">
+
+  <div class="content-block">
+    <h3>4. PoC 실적: 경인블루저널 운영 성과</h3>
+    <p>뉴스룸AI의 가장 강력한 증거는 <strong>"이미 작동하고 있다"</strong>는 사실입니다.
+    2026년 1월 경인블루저널 창간 이후 확보한 실적입니다.</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>지표</th>
+        <th>수치</th>
+        <th>의미</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold left">자동 수집 대상 지자체</td>
+        <td><strong>9개 시군 + 경기도</strong></td>
+        <td class="left">수원, 성남, 고양, 용인, 화성, 부천, 안산, 인천, 경기도</td>
+      </tr>
+      <tr>
+        <td class="bold left">커버리지 대상</td>
+        <td><strong>경기도 31개 전 시군</strong></td>
+        <td class="left">메일 수신 + 웹 수집 병행으로 전 지역 커버</td>
+      </tr>
+      <tr>
+        <td class="bold left">자동 발행 채널</td>
+        <td><strong>2개 채널</strong></td>
+        <td class="left">경인블루저널(bluejournal.co.kr) + 티스토리</td>
+      </tr>
+      <tr>
+        <td class="bold left">기사 처리 시간</td>
+        <td><strong>~3분/건</strong></td>
+        <td class="left">수집→파싱→(검토)→발행 자동화</td>
+      </tr>
+      <tr>
+        <td class="bold left">운영 인력</td>
+        <td><strong>1인</strong></td>
+        <td class="left">AI 에이전트가 뉴스룸 기능 대체</td>
+      </tr>
+      <tr>
+        <td class="bold left">Next.js 뉴스 플랫폼</td>
+        <td><strong>운영 중</strong></td>
+        <td class="left">관리자 대시보드, 기사 관리, 카테고리·지역 필터링</td>
+      </tr>
+      <tr>
+        <td class="bold left">PocketBase DB</td>
+        <td><strong>운영 중</strong></td>
+        <td class="left">Vultr VPS(서울) 셀프호스팅, 실시간 데이터 관리</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box green" style="margin-top:3mm;">
+    <strong>PoC 핵심 메시지:</strong> 1인 창업자가 AI 에이전트만으로
+    <strong>경기도 31개 시군을 커버하는 뉴스룸을 운영</strong>하고 있습니다.
+    이것이 뉴스룸AI의 사업 가능성을 증명하는 가장 강력한 실적입니다.
+  </div>
+
+  <div class="content-block" style="margin-top:4mm;">
+    <h3>5. 글로벌 사업화 의지 및 역량</h3>
+
+    <h4>5-1. 글로벌 시장 기회</h4>
+    <table class="data-table">
+      <thead>
+        <tr><th>시장</th><th>규모</th><th>성장률</th><th>진출 전략</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold left">AI 에이전트 시장</td>
+          <td>$4.5B (2025)</td>
+          <td>CAGR 37%</td>
+          <td class="left">뉴스 도메인 특화 에이전트로 포지셔닝</td>
+        </tr>
+        <tr>
+          <td class="bold left">뉴스테크 시장</td>
+          <td>$1.2B (2025)</td>
+          <td>CAGR 15%</td>
+          <td class="left">로컬뉴스 자동화 = 미개척 니치</td>
+        </tr>
+        <tr>
+          <td class="bold left">동남아 미디어</td>
+          <td>$8.3B (2025)</td>
+          <td>CAGR 12%</td>
+          <td class="left">한국형 모델 현지화 (베트남·인도네시아)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>5-2. 글로벌 확장 계획</h4>
+    <ul>
+      <li><strong>2026 H2:</strong> 영문 에이전트 구현, 영어권 시장 POC (미국 로컬뉴스 사막 해소)</li>
+      <li><strong>2027:</strong> 동남아 현지화 (베트남어·인도네시아어), 현지 파트너 확보</li>
+      <li><strong>핵심 전략:</strong> A2A(Agent-to-Agent) 프로토콜 기반 다국어 에이전트 프레임워크 오픈소스 공개 → 글로벌 커뮤니티 구축</li>
+    </ul>
+  </div>
+
+  <div class="content-block" style="margin-top:4mm;">
+    <h3>6. 정부 정책 정합성</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>정책</th><th>내용</th><th>뉴스룸AI 연계</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold left">AI 기본법</td>
+          <td class="left">2026.1.22 시행, 책임 있는 AI 개발·활용</td>
+          <td class="left">Human-in-the-Loop, AI 표시 등 법 준수 설계</td>
+        </tr>
+        <tr>
+          <td class="bold left">지역신문발전기금</td>
+          <td class="left">2026년 118억(전년 대비 +42%)</td>
+          <td class="left">지역신문의 디지털 전환 도구로 활용</td>
+        </tr>
+        <tr>
+          <td class="bold left">경기도 AI 특구</td>
+          <td class="left">판교·광교 AI 클러스터 육성</td>
+          <td class="left">경기도 기반 AI 스타트업으로 정책 부합</td>
+        </tr>
+        <tr>
+          <td class="bold left">디지털 미디어 지원</td>
+          <td class="left">지역방송 지원 202억(+478%)</td>
+          <td class="left">지역 미디어 전반의 AI 전환 수요 증대</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-number">- 6 -</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- 페이지 7: 조직 역량                                                -->
+<!-- ================================================================ -->
+<div class="page">
+
+  <div>
+    <span class="section-label">조직 역량</span>
+    <span class="section-desc">※ 창업자 및 팀의 전문성 등</span>
+  </div>
+
+  <div class="content-block">
+    <h3>1. 창업자 역량: AI-Native 1인 창업자</h3>
+    <p>"AI 도구를 사용하는 사람"이 아니라 <strong>"AI와 함께 일하는 것이 자연스러운 세대"</strong>의 창업자.
+    Claude Code, MCP 프로토콜, 멀티에이전트 시스템을 일상적으로 활용하여 개발합니다.</p>
+  </div>
+
+  <div class="highlight-box" style="margin-bottom:2mm; padding:2mm 3mm;">
+    <strong>AI-Native 역량의 증거:</strong>
+    경인블루저널 전체 시스템을 <strong>Claude Code + AI 에이전트만으로 구축</strong>.
+    전통 개발 대비 5~10배 빠른 속도. "1인이 풀팀 역할 수행" = AI-Native 조직의 실증 사례
+  </div>
+
+  <div class="content-block">
+    <h4>1-1. 주요 구축 실적 (2026.1월~현재)</h4>
+    <table class="data-table">
+      <thead>
+        <tr><th>프로젝트</th><th>기술 스택</th><th>성과</th><th>기간</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold left">경인블루저널 자동화</td>
+          <td class="left">Python, Playwright, HWP Parser</td>
+          <td class="left">9개 시군 보도자료 자동 수집·발행</td>
+          <td>2주</td>
+        </tr>
+        <tr>
+          <td class="bold left">Next.js 뉴스 플랫폼</td>
+          <td class="left">Next.js, PocketBase, Vercel</td>
+          <td class="left">뉴스 사이트 + 관리자 대시보드</td>
+          <td>1주</td>
+        </tr>
+        <tr>
+          <td class="bold left">VPS 인프라 구축</td>
+          <td class="left">Vultr, PocketBase, MCP 연동</td>
+          <td class="left">셀프호스팅 DB + Claude 직접 관리</td>
+          <td>1일</td>
+        </tr>
+        <tr>
+          <td class="bold left">티스토리 자동 포스팅</td>
+          <td class="left">Playwright, Kakao Auth</td>
+          <td class="left">멀티채널 동시 발행 시스템</td>
+          <td>3일</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <h4>1-2. 기술 역량 매트릭스</h4>
+    <table class="data-table">
+      <thead>
+        <tr><th>역량</th><th>수준</th><th>증거</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold left">AI/LLM 활용</td>
+          <td><strong class="green">상</strong></td>
+          <td class="left">Claude API, MCP, 프롬프트 엔지니어링으로 실제 제품 운영</td>
+        </tr>
+        <tr>
+          <td class="bold left">풀스택 개발</td>
+          <td><strong class="green">상</strong></td>
+          <td class="left">Next.js, Python, DB 설계·운영 (AI 보조 개발)</td>
+        </tr>
+        <tr>
+          <td class="bold left">인프라·미디어</td>
+          <td><strong class="blue">중</strong></td>
+          <td class="left">VPS·Vercel 셀프호스팅, 인터넷신문 창간·운영 실무</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <h3>2. 조직 구성 및 확장 계획</h3>
+
+    <h4>현재: AI-Powered 1인 조직</h4>
+    <p style="margin:1mm 0 2mm;">
+      <strong>1인 창업자 + AI 에이전트 = 5~10인 규모 뉴스룸 생산성.</strong>
+      "우리가 먼저 증명하고, 고객에게 동일한 경험을 제공한다"
+    </p>
+
+    <h4 style="margin-top:2mm;">팀 확장 계획</h4>
+    <table class="data-table">
+      <thead>
+        <tr><th>시기</th><th>인원</th><th>채용 포지션</th><th>역할</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold">현재</td><td>1명</td>
+          <td class="left">대표(AI+개발+미디어)</td><td class="left">전체 기획·개발·운영</td>
+        </tr>
+        <tr>
+          <td class="bold">2026 Q3</td><td>+1명</td>
+          <td class="left">AI 엔지니어</td><td class="left">에이전트 고도화, MLOps</td>
+        </tr>
+        <tr>
+          <td class="bold">2026 Q4</td><td>+1명</td>
+          <td class="left">그로스/세일즈</td><td class="left">B2B 영업, 고객 성공</td>
+        </tr>
+        <tr>
+          <td class="bold">2027~</td><td>+2명</td>
+          <td class="left">프론트엔드 + 콘텐츠</td><td class="left">SaaS UI/UX, 마케팅</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 참여자 현황 테이블 (양식 필수) -->
+  <div class="content-block" style="margin-top:1mm;">
+    <h3 style="border-left:none; padding-left:0; margin-bottom:1mm;">참여자 현황</h3>
+    <table class="form-table" style="font-size:8.5pt;">
+      <thead>
+        <tr>
+          <th>직위</th>
+          <th>성명</th>
+          <th>생년월일-성별</th>
+          <th>담당업무</th>
+          <th>경력 및 학력 등</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;">대표</td>
+          <td style="text-align:center;">OOO</td>
+          <td style="text-align:center;">OOOO.OO.OO-남</td>
+          <td>AI 개발, 시스템 설계,<br>미디어 운영 총괄</td>
+          <td>경인블루저널 창간·운영<br>AI 에이전트 시스템 개발<br>풀스택 웹/서버 개발</td>
+        </tr>
+        <tr><td style="text-align:center;">-</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="text-align:center;">-</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="text-align:center;">-</td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="footnote">※ 예비창업리그 참여자는 대표 포함 4인 이내 구성(대표 단독 구성도 가능)</p>
+  </div>
+
+  <div class="page-number">- 7 -</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- 페이지 8: 기타 현황                                                -->
+<!-- ================================================================ -->
+<div class="page">
+
+  <div style="margin-bottom:4mm;">
+    <span class="section-label">기타 현황</span>
+  </div>
+
+  <!-- 매출현황 -->
+  <table class="info-table">
+    <tr><td class="section-header" colspan="6">매출현황</td></tr>
+    <tr>
+      <th colspan="2">2023년</th>
+      <th colspan="2">2024년</th>
+      <th colspan="2">2025년</th>
+    </tr>
+    <tr>
+      <td colspan="2">해당 없음 (예비창업)</td>
+      <td colspan="2">해당 없음 (예비창업)</td>
+      <td colspan="2">해당 없음 (예비창업)</td>
+    </tr>
+  </table>
+
+  <!-- 전년도 재무현황 -->
+  <table class="info-table">
+    <tr><td class="section-header" colspan="6">전년도 재무현황</td></tr>
+    <tr>
+      <th colspan="2">자산총계</th>
+      <th colspan="2">부채총계</th>
+      <th colspan="2">자본총계</th>
+    </tr>
+    <tr>
+      <td colspan="2">해당 없음 (예비창업)</td>
+      <td colspan="2">해당 없음 (예비창업)</td>
+      <td colspan="2">해당 없음 (예비창업)</td>
+    </tr>
+  </table>
+
+  <!-- 투자현황 -->
+  <table class="info-table">
+    <tr><td class="section-header" colspan="3">투자현황</td></tr>
+    <tr>
+      <th>투자유치일</th>
+      <th>투자금액</th>
+      <th>투자기관(사)</th>
+    </tr>
+    <tr><td>해당 없음</td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td></tr>
+  </table>
+
+  <!-- 수상현황 -->
+  <table class="info-table">
+    <tr><td class="section-header" colspan="6">수상현황</td></tr>
+    <tr>
+      <th>수상일</th>
+      <th>수상자</th>
+      <th>대회명</th>
+      <th>주최기관</th>
+      <th>훈격</th>
+      <th>상금</th>
+    </tr>
+    <tr><td>해당 없음</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <!-- 자금수혜현황 -->
+  <table class="info-table">
+    <tr><td class="section-header" colspan="6">자금 수혜현황</td></tr>
+    <tr>
+      <th>수혜자명</th>
+      <th>지원사업명</th>
+      <th>아이템명</th>
+      <th>지원기관명</th>
+      <th>지원기간</th>
+      <th>지원금액</th>
+    </tr>
+    <tr><td>해당 없음</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div style="margin-top:8mm; padding:4mm; border:1px solid #ddd; border-radius:4px; background:#f9fafb;">
+    <p style="font-size:9pt; font-weight:600; margin-bottom:2mm;">참고: 예비창업자 현황</p>
+    <p style="font-size:8.5pt; line-height:1.7; color:#555;">
+      본 신청자는 예비창업자로서, 아직 사업자등록을 하지 않은 상태입니다.<br>
+      그러나 실질적인 사업 활동(경인블루저널 운영, AI 자동화 시스템 구축, 서버 인프라 운영)은
+      이미 진행 중이며, 2026년 Q1 내 법인 설립을 목표로 하고 있습니다.<br><br>
+      <strong>현재 보유 자원:</strong><br>
+      - Vultr VPS 서버 (서울 리전, 월 $5, 크레딧 $45.80 보유)<br>
+      - PocketBase 데이터베이스 (셀프호스팅, 운영 중)<br>
+      - 경인블루저널 뉴스 사이트 (bluejournal.co.kr, 운영 중)<br>
+      - Next.js 뉴스 플랫폼 (관리자 대시보드 포함, 운영 중)<br>
+      - 보도자료 자동화 시스템 (9개 시군 수집 + 2채널 발행, 운영 중)<br>
+      - AI 도구 구독 (Claude Pro, GitHub Copilot 등)
+    </p>
+  </div>
+
+  <div class="page-number">- 8 -</div>
+</div>
+
+</body>
+</html>
